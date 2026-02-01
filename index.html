@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hoja de Partes - Tercera Compañía</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="logo.png" alt="Logo Compañía" class="logo" />
+      <div class="brand-text">
+        <h1>Tercera Compañía</h1>
+        <p class="subtitle">Hoja de Partes · Registro de salidas y asistencias</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="btnNew" class="btn primary">Nuevo Parte</button>
+      <button id="btnStats" class="btn">Estadísticas</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- FORMULARIO -->
+    <section id="formSection" class="card form-card">
+      <h2 class="section-title">Crear o Editar Parte</h2>
+
+      <form id="parteForm" class="form-grid">
+        <div class="group">
+          <label class="label">Tipo de servicio</label>
+          <select id="tipoServicio" required class="input">
+            <option value="">-- Seleccionar --</option>
+            <option>alarma de incendio</option>
+            <option>0-11</option>
+            <option>10-0-1</option><option>10-0-2</option><option>10-0-3</option>
+            <option>10-0-4</option><option>10-0-4 Rural</option><option>10-0-5</option><option>10-0-6</option>
+            <option>10-0-7</option><option>10-0-7 Rural</option>
+            <option>10-1-1</option><option>10-1-2</option><option>10-1-3</option>
+            <option>10-1-4</option><option>10-1-5</option>
+            <option>10-2-1</option><option>10-2-2</option>
+            <option>10-3-1</option><option>10-3-2</option><option>10-3-3</option>
+            <option>10-3-4</option><option>10-3-5</option><option>10-3-8</option><option>10-3-10</option>
+            <option>10-4-1</option><option>10-4-2</option><option>10-4-3</option>
+            <option>10-4-4</option><option>10-4-5</option><option>10-4-6</option><option>10-4-7</option>
+            <option>10-5-1</option><option>10-5-2</option><option>10-5-3</option>
+            <option>10-6-1</option><option>10-6-2</option>
+            <option>10-7</option><option>10-7-1</option><option>10-7-2</option>
+            <option>10-8</option>
+            <option>10-9-1</option><option>10-9-2</option><option>10-9-3</option>
+            <option>10-9-4</option><option>10-9-5</option>
+            <option>10-10-1</option><option>10-10-2</option><option>10-11</option>
+            <option>10-12</option><option>10-13</option><option>10-14</option>
+            <option>10-15</option><option>6-13A</option><option>6-13B</option>
+            <option>6-13C</option><option>6-13D</option><option>6-14</option>
+            <option>6-15</option><option>6-16</option><option>6-17</option>
+          </select>
+        </div>
+
+        <div class="group">
+          <label class="label">Ubicación</label>
+          <div class="input-row">
+            <input id="ubicacion" type="text" placeholder="Dirección o referencia" class="input" />
+            <button id="btnGeo" type="button" class="btn small">Obtener</button>
+          </div>
+        </div>
+
+        <fieldset class="fieldset group full">
+          <legend>Datos del móvil</legend>
+          <div class="grid-3">
+            <div>
+              <label class="label">OBAC</label>
+              <input id="obac" type="text" class="input" />
+            </div>
+            <div>
+              <label class="label">V. Asistente</label>
+              <input id="vAsistente" type="text" class="input" />
+            </div>
+            <div>
+              <label class="label">Maquinista</label>
+              <input id="maquinista" type="text" class="input" />
+            </div>
+          </div>
+
+          <div class="grid-3 mt8">
+            <div>
+              <label class="label">Móvil</label>
+              <select id="movilSelect" class="input">
+                <option value="">-- Seleccionar --</option>
+                <option>B3</option><option>BR3</option><option>Z3</option>
+              </select>
+            </div>
+            <div>
+              <label class="label">HR bomba</label>
+              <input id="hrBomba" type="text" placeholder="HH:MM" class="input" />
+            </div>
+            <div>
+              <label class="label">KM total</label>
+              <div class="input-row">
+                <input id="kmSalida" type="number" min="0" value="0" class="input small-input" />
+                <span class="km-arrow">→</span>
+                <input id="kmLlegada" type="number" min="0" value="0" class="input small-input" />
+                <input id="kmTotal" type="number" readonly class="input small-input total" />
+              </div>
+              <div class="hint">Salida · Llegada · Total (calculado automáticamente)</div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="group">
+          <label class="label">Lugar</label>
+          <select id="lugar" class="input">
+            <option value="">-- Seleccionar --</option>
+            <option>Casa Hab</option><option>Edificio</option><option>Fábrica</option>
+            <option>Galpón</option><option>Mejoras</option><option>Colegio</option>
+            <option>Pastizal</option>
+          </select>
+        </div>
+
+        <div class="group">
+          <label class="label">Tipo construcción</label>
+          <select id="tipoConstruccion" class="input">
+            <option value="">-- Seleccionar --</option>
+            <option>Madera</option><option>Concreto</option><option>Adobe</option>
+            <option>Mixto</option><option>Otros</option><option>Pastizal</option>
+          </select>
+        </div>
+
+        <fieldset class="fieldset group full">
+          <legend>Material menor y equipos</legend>
+          <div class="checkrow">
+            <label><input type="checkbox" value="ERA" class="equip"> ERA</label>
+            <label><input type="checkbox" value="EPP" class="equip"> EPP</label>
+            <label><input type="checkbox" value="Compresor" class="equip"> Compresor</label>
+            <label><input type="checkbox" value="Generador" class="equip"> Generador</label>
+            <label><input type="checkbox" value="Motobomba" class="equip"> Motobomba</label>
+          </div>
+          <div class="mt8">
+            <label class="label">Observaciones</label>
+            <textarea id="observaciones" rows="3" class="input"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset group full">
+          <legend>Voluntarios asistentes</legend>
+          <div class="vol-row">
+            <div class="vol-left">
+              <input id="volSearch" type="text" placeholder="Buscar voluntario (número o nombre)" class="input" />
+              <div id="volList" class="volList"></div>
+            </div>
+            <div class="vol-right">
+              <div id="volSelected" class="vol-selected"></div>
+              <div class="vol-actions">
+                <button id="btnAddSelected" type="button" class="btn">Agregar</button>
+                <button id="btnClearSelected" type="button" class="btn">Limpiar</button>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- DATOS DEL AFECTADO -->
+        <fieldset class="fieldset full">
+          <legend>Datos del afectado</legend>
+          <div class="grid-3">
+            <div>
+              <label class="label">Nombre</label>
+              <input id="afectadoNombre" type="text" class="input" />
+            </div>
+            <div>
+              <label class="label">RUT</label>
+              <input id="afectadoRut" type="text" class="input" />
+            </div>
+            <div>
+              <label class="label">Grupo familiar</label>
+              <input id="afectadoGrupo" type="text" class="input" />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- OTROS INVOLUCRADOS -->
+        <fieldset class="fieldset full">
+          <legend>Otros involucrados</legend>
+          <div class="grid-3">
+            <div>
+              <label class="label">Nombre</label>
+              <input id="otrosNombre" type="text" class="input" />
+            </div>
+            <div>
+              <label class="label">RUT</label>
+              <input id="otrosRut" type="text" class="input" />
+            </div>
+            <div>
+              <label class="label">Patente</label>
+              <input id="otrosPatente" type="text" class="input" />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- APOYOS -->
+        <fieldset class="fieldset full">
+          <legend>Apoyos</legend>
+          <div class="grid-3">
+            <div>
+              <label class="label">Carabineros - A cargo</label>
+              <input id="carabinerosCargo" type="text" class="input" />
+            </div>
+            <div>
+              <label class="label">Carabineros - Patente</label>
+              <input id="carabinerosPatente" type="text" class="input" />
+            </div>
+            <div>
+              <label class="label">Ambulancia - Patente</label>
+              <input id="ambulanciaPatente" type="text" class="input" />
+            </div>
+          </div>
+          <div class="grid-3 mt8">
+            <div>
+              <label class="label">Otros Bomberos - Ciudad</label>
+              <input id="bomberosCiudad" type="text" class="input" />
+            </div>
+            <div>
+              <label class="label">Otros Bomberos - Patente</label>
+              <input id="bomberosPatente" type="text" class="input" />
+            </div>
+            <div>
+              <label class="label">Otros Bomberos - OBAC</label>
+              <input id="bomberosObac" type="text" class="input" />
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions full">
+          <button type="submit" class="btn primary">Guardar Parte</button>
+          <button id="btnCancel" type="button" class="btn">Cancelar</button>
+        </div>
+
+        <input type="hidden" id="editingId" />
+      </form>
+    </section>
+
+    <aside class="right-column">
+      <section id="historySection" class="card history-card">
+        <div class="history-header">
+          <h2 class="section-title">Historial de Partes</h2>
+          <div class="history-controls">
+            <input id="filterText" type="text" placeholder="Filtrar por tipo, ubicación o voluntario" class="input small" />
+            <button id="btnClearFilter" class="btn small">Limpiar</button>
+          </div>
+        </div>
+        <div id="historyList" class="historyList"></div>
+      </section>
+
+      <section id="statsSection" class="card hidden stats-card">
+        <h2 class="section-title">Estadísticas por Voluntario</h2>
+        <div id="statsContent"></div>
+        <div class="form-actions">
+          <button id="btnBack" class="btn">Volver</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <small>Hoja de Partes · Tercera Compañía · Guardado local</small>
+  </footer>
+
+  <!-- Firebase SDKs (compat) - opcional: pega tu config si quieres sincronización -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // Si quieres sincronización en tiempo real, reemplaza los valores con tu firebaseConfig
+    // Si no usarás Firebase, deja esto tal cual (no afecta el guardado local).
+    const firebaseConfig = {
+      apiKey: "TU_API_KEY",
+      authDomain: "TU_AUTH_DOMAIN",
+      projectId: "TU_PROJECT_ID",
+      storageBucket: "TU_STORAGE_BUCKET",
+      messagingSenderId: "TU_MESSAGING_SENDER_ID",
+      appId: "TU_APP_ID"
+    };
+
+    try {
+      if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "TU_API_KEY") {
+        firebase.initializeApp(firebaseConfig);
+        firebase.auth().signInAnonymously().catch(()=>{});
+        window.db = firebase.firestore();
+        window.firebaseServerTimestamp = firebase.firestore.FieldValue.serverTimestamp;
+      } else {
+        window.db = null;
+        window.firebaseServerTimestamp = null;
+      }
+    } catch (e) {
+      console.warn('Firebase no inicializado', e);
+      window.db = null;
+      window.firebaseServerTimestamp = null;
+    }
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
